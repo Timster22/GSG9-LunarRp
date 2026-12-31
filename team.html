@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSG9 Lunar RP | Team Dashboard</title>
+<style>
+:root{
+--bg:#0b0e0b;--panel:#151b14;--green:#849b55;
+--gold:#c5a45b;--text:#f2f2ed;--muted:#a4aa9d;
+--border:#303b2b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;background:#101510;border-bottom:1px solid var(--border)}
+.logo{font-weight:900;letter-spacing:2px;color:var(--green)}
+.status{font-size:11px;color:var(--gold);border:1px solid var(--gold);padding:5px 9px;border-radius:20px}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:230px;padding:25px 15px;background:#101510;border-right:1px solid var(--border)}
+aside button{display:block;width:100%;text-align:left;padding:13px;margin-bottom:7px;background:transparent;color:var(--text);border:0;border-radius:5px;cursor:pointer;font-size:14px}
+aside button.active,aside button:hover{background:#283322;color:#c2d69b}
+main{flex:1;padding:35px 5%;min-width:0}
+h1{font-size:30px;margin-bottom:8px}
+.subtitle{color:var(--muted);margin-bottom:28px}
+.warning{background:#282216;border:1px solid #806b37;color:#e4d3a6;padding:15px;border-radius:6px;margin-bottom:25px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:25px}
+.card,.panel{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:7px}
+.card small{color:var(--muted)}
+.card h2{font-size:25px;color:var(--green);margin-top:8px}
+.panel{margin-bottom:20px}
+.panel h2{font-size:19px;margin-bottom:15px;color:var(--green)}
+.entry{padding:14px 0;border-bottom:1px solid var(--border);line-height:1.6}
+.entry:last-child{border:0}
+.rank-list{list-style:none;counter-reset:ranks}
+.rank-item{border-bottom:1px solid var(--border);padding:12px 4px}
+.rank-heading{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.rank-name{display:flex;align-items:center;gap:12px;min-width:0;font-weight:bold}
+.rank-number{color:var(--gold);min-width:25px}
+.toggle{width:34px;height:32px;flex-shrink:0;border:1px solid var(--border);border-radius:5px;background:#293522;color:#c2d69b;font-size:21px;cursor:pointer}
+.toggle:hover{background:#394a2d}
+.vehicle-list{display:none;margin:10px 0 2px 37px;padding:10px 12px;background:#20291d;border-radius:5px;border-left:3px solid var(--green)}
+.vehicle-list.open{display:block}
+.vehicle-list div{padding:5px 0;color:#d5ddc9;font-size:14px}
+.view{display:none}
+.view.active{display:block}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--border);font-size:12px}
+@media(max-width:700px){
+.layout{display:block}
+aside{width:100%;display:flex;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--border)}
+aside button{white-space:nowrap;width:auto;margin:0 4px}
+main{padding:25px 5%}
+h1{font-size:25px}
+.rank-name{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GSG9 | LUNAR RP</div>
+<div class="status">TEAM DASHBOARD</div>
+</header>
+
+<div class="layout">
+<aside>
+<button class="active" onclick="showPage('home',this)">▦ Übersicht</button>
+<button onclick="showPage('members',this)">♟ Rangfolge</button>
+<button onclick="showPage('news',this)">▤ Ankündigungen</button>
+<button onclick="showPage('events',this)">◷ Termine</button>
+<button onclick="showPage('absence',this)">▣ Abmeldungen</button>
+<button onclick="showPage('account',this)">⚙ Konto</button>
+</aside>
+
+<main>
+
+<div class="warning">
+<strong>Hinweis:</strong> Dies ist aktuell eine Dashboard-Demo. Es gibt noch keinen echten Login und keine geschützte Datenbank.
+</div>
+
+<section id="home" class="view active">
+<h1>Team Dashboard</h1>
+<p class="subtitle">Willkommen im internen Bereich von GSG9 Lunar RP.</p>
+<div class="grid">
+<div class="card"><small>Rangstufen</small><h2>22</h2></div>
+<div class="card"><small>Bereiche</small><h2>5</h2></div>
+<div class="card"><small>Community</small><h2>GSG9</h2></div>
+</div>
+<div class="panel">
+<h2>Willkommen bei GSG9 Lunar RP</h2>
+<p>Hier findest du die internen Informationen und Übersichten unserer Community.</p>
+</div>
+<div class="panel">
+<h2>Wichtige Bereiche</h2>
+<div class="entry">Rangfolge und Fahrzeugübersicht</div>
+<div class="entry">Ankündigungen der Leitung</div>
+<div class="entry">Termine und Abmeldungen</div>
+</div>
+</section>
+
+<section id="members" class="view">
+<h1>Rangfolge & Fahrzeuge</h1>
+<p class="subtitle">Tippe auf +, um die Fahrzeuge eines Ranges anzuzeigen.</p>
+<div class="panel">
+<h2>🚔 Rangfolge</h2>
+<ol class="rank-list" id="rankList"></ol>
+</div>
+</section>
+
+<section id="news" class="view">
+<h1>Ankündigungen</h1>
+<p class="subtitle">Wichtige Neuigkeiten für das Team.</p>
+<div class="panel">
+<h2>Aktuelle Ankündigungen</h2>
+<p style="color:var(--muted)">Noch keine Ankündigungen vorhanden.</p>
+</div>
+<div class="panel">
+<h2>Neue Ankündigung</h2>
+<p style="color:var(--muted)">Das Veröffentlichen ist für die Leitung vorgesehen und wird nach Einrichtung des Logins aktiviert.</p>
+</div>
+</section>
+
+<section id="events" class="view">
+<h1>Termine & Events</h1>
+<p class="subtitle">Interne Termine und Veranstaltungen.</p>
+<div class="panel">
+<h2>Terminkalender</h2>
+<p style="color:var(--muted)">Noch keine Termine eingetragen.</p>
+</div>
+</section>
+
+<section id="absence" class="view">
+<h1>Abmeldungen</h1>
+<p class="subtitle">Abwesenheiten im Team organisieren.</p>
+<div class="panel">
+<h2>Abmeldung einreichen</h2>
+<p style="color:var(--muted)">Das Abmeldeformular wird nach Einrichtung des sicheren Backends aktiviert.</p>
+</div>
+</section>
+
+<section id="account" class="view">
+<h1>Konto</h1>
+<p class="subtitle">Persönliche Einstellungen.</p>
+<div class="panel">
+<h2>Login-System</h2>
+<p style="color:var(--muted)">Die Anmeldung und Berechtigungen werden separat sicher eingerichtet.</p>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>© 2026 GSG9 Lunar RP · Interner Team-Bereich</footer>
+
+<script>
+const ranks = [
+["Supreme Kommandant",["BMW M5","BMW M3 G80","Ferdinand 911"]],
+["Oberkommandant",["BMW M5","Stuttgart GMA Sport"]],
+["Kommandant",["BMW M3 G80","Audi RS4"]],
+["Direktor",["BMW X3","BMW M5"]],
+["Stellvertretender Direktor",["BMW X3","Stuttgart GMA Commute"]],
+["Oberbefehlshaber",["BMW M3 G80","Ferdinand 911"]],
+["Generaloberst",["Audi RS4","BMW M5"]],
+["General",["BMW X3","Audi RS4"]],
+["Oberster Offizier",["BMW X3","Audi A6"]],
+["Offizier",["Audi A6","Boleslav Ottava"]],
+["Einsatzleiter",["BMW X3","Audi A6"]],
+["Hauptmann",["BMW M3 G80","Mercedes G-Class"]],
+["Oberfeldwebel",["BMW X3","Falcon Scout"]],
+["Feldwebel",["Boleslav Ottava","Volkswagen Passat"]],
+["Oberleutnant",["Audi A6","Avantismo Q5"]],
+["Leutnant",["Volkswagen T6","Mercedes V-Class"]],
+["Unterleutnant",["Volkswagen Passat","Falcon Traveller"]],
+["Unteroffizier",["Volkswagen T6","Volkswagen Touran"]],
+["Hauptgefreiter",["Mercedes V-Class","Volkswagen Touran"]],
+["Obergefreiter",["Volkswagen Passat","Wolfsburg Discovery"]],
+["Gefreiter",["Volkswagen Marin","Volkswagen Passat"]],
+["Rekrut",[]]
+];
+
+function renderRanks(){
+const list=document.getElementById("rankList");
+list.innerHTML="";
+
+ranks.forEach(([rank,cars],index)=>{
+const item=document.createElement("li");
+item.className="rank-item";
+
+const heading=document.createElement("div");
+heading.className="rank-heading";
+
+const name=document.createElement("div");
+name.className="rank-name";
+
+const number=document.createElement("span");
+number.className="rank-number";
+number.textContent=String(index+1).padStart(2,"0");
+
+const title=document.createElement("span");
+title.textContent=rank;
+
+name.append(number,title);
+
+const button=document.createElement("button");
+button.className="toggle";
+button.type="button";
+button.textContent="+";
+button.setAttribute("aria-expanded","false");
+button.setAttribute("aria-label","Fahrzeuge für "+rank+" anzeigen");
+
+const vehicleList=document.createElement("div");
+vehicleList.className="vehicle-list";
+
+if(cars.length===0){
+const empty=document.createElement("div");
+empty.textContent="Keine Fahrzeuge zugewiesen.";
+vehicleList.appendChild(empty);
+}else{
+cars.forEach(car=>{
+const vehicle=document.createElement("div");
+vehicle.textContent="🚘 "+car;
+vehicleList.appendChild(vehicle);
+});
+}
+
+button.addEventListener("click",()=>{
+const isOpen=vehicleList.classList.toggle("open");
+button.textContent=isOpen?"−":"+";
+button.setAttribute("aria-expanded",String(isOpen));
+button.setAttribute("aria-label",(isOpen?"Fahrzeuge für ":"Fahrzeuge für ")+rank+(isOpen?" verstecken":" anzeigen"));
+});
+
+heading.append(name,button);
+item.append(heading,vehicleList);
+list.appendChild(item);
+});
+}
+
+function showPage(id,button){
+document.querySelectorAll(".view").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("aside button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+}
+
+renderRanks();
+</script>
+</body>
+</html>

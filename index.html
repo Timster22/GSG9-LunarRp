@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSG9 Lunar RP | Offizielle Website</title>
+<meta name="description" content="Willkommen bei GSG9 Lunar RP – Disziplin, Teamwork und Respekt.">
+<style>
+:root {
+  --bg:#0b0e0b;
+  --panel:#151b14;
+  --green:#849b55;
+  --gold:#c5a45b;
+  --white:#f2f2ed;
+  --muted:#a4aa9d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.6;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#0b0e0bf2;
+  border-bottom:1px solid #303a29;
+  padding:15px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-weight:900;letter-spacing:2px;color:var(--green)}
+nav{display:flex;gap:20px;align-items:center}
+nav a,.menu a{color:white;text-decoration:none;font-size:14px}
+nav a:hover,.menu a:hover{color:var(--gold)}
+.menu-button{display:none;background:none;color:white;border:0;font-size:27px}
+.hero{
+  min-height:570px;padding:110px 8%;
+  display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(90deg,#090d09f5,#090d09a8),
+  radial-gradient(ellipse at 75% 40%,#52633c,#10150f 65%);
+  border-bottom:1px solid #34412b;
+}
+.tag{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,8vw,82px);line-height:1.05;margin:18px 0}
+h1 span{color:var(--green)}
+.hero p{max-width:570px;color:#c1c8b9;font-size:17px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-block;padding:13px 22px;
+  background:var(--green);color:#10140e;
+  text-decoration:none;font-weight:bold;border-radius:4px;
+}
+.btn.secondary{background:transparent;color:white;border:1px solid #77845d}
+section{padding:75px 8%;scroll-margin-top:70px}
+.section-title{font-size:32px;margin-bottom:12px}
+.section-sub{color:var(--muted);max-width:650px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{
+  background:var(--panel);border:1px solid #303b2b;
+  padding:24px;border-radius:7px;
+}
+.card h3{color:var(--green);margin-bottom:10px}
+.card p{color:#b6bdb0;font-size:14px}
+.dark-section{background:#101510}
+.rank-list{columns:2;max-width:650px}
+.rank-list li{padding:8px;color:#d9dfd3;border-bottom:1px solid #283025}
+.notice{
+  border-left:3px solid var(--gold);
+  background:#1b2017;padding:20px;margin-top:20px;
+}
+footer{
+  padding:30px 8%;border-top:1px solid #303a29;
+  color:var(--muted);font-size:13px;
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+footer a{color:var(--green)}
+@media(max-width:700px){
+  nav{display:none;position:absolute;top:60px;right:0;left:0;
+    background:#101510;padding:20px;flex-direction:column;align-items:flex-start}
+  nav.open{display:flex}
+  .menu-button{display:block}
+  .hero{min-height:510px;padding:80px 7%}
+  section{padding:55px 7%}
+  .rank-list{columns:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GSG9 | LUNAR RP</div>
+  <button class="menu-button" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button>
+  <nav id="nav">
+    <a href="#start" onclick="closeMenu()">Start</a>
+    <a href="#about" onclick="closeMenu()">Über uns</a>
+    <a href="#units" onclick="closeMenu()">Einheiten</a>
+    <a href="#ranks" onclick="closeMenu()">Ränge</a>
+    <a href="#apply" onclick="closeMenu()">Bewerbung</a>
+    <a href="#rules" onclick="closeMenu()">Regeln</a>
+    <a href="#team" onclick="closeMenu()">Team</a>
+    <a href="https://discord.gg/JUMycvnJmd">Discord</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <div class="tag">NOTRUF HAMBURG ROLEPLAY</div>
+  <h1>GSG9<br><span>LUNAR RP</span></h1>
+  <p>Disziplin. Teamwork. Respekt. Willkommen bei der GSG9 Lunar RP Community. Werde Teil einer engagierten Roleplay-Einheit.</p>
+  <div class="buttons">
+    <a class="btn" href="#apply">Jetzt bewerben</a>
+    <a class="btn secondary" href="https://discord.gg/JUMycvnJmd">Unser Discord</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="tag">UNSERE COMMUNITY</div>
+  <h2 class="section-title">Über uns</h2>
+  <p class="section-sub">GSG9 Lunar RP ist eine Roleplay-Community innerhalb von Notruf Hamburg. Wir legen Wert auf strukturiertes, respektvolles und gemeinschaftliches Roleplay.</p>
+  <div class="cards">
+    <div class="card"><h3>Disziplin</h3><p>Wir handeln verantwortungsbewusst und halten uns an gemeinsame Regeln.</p></div>
+    <div class="card"><h3>Teamwork</h3><p>Zusammenarbeit und gegenseitige Unterstützung stehen im Mittelpunkt.</p></div>
+    <div class="card"><h3>Respekt</h3><p>Ein fairer Umgang miteinander ist für uns selbstverständlich.</p></div>
+  </div>
+</section>
+
+<section class="dark-section" id="units">
+  <div class="tag">UNSERE ORGANISATION</div>
+  <h2 class="section-title">Einheiten</h2>
+  <p class="section-sub">Unsere Organisation setzt auf klare Strukturen und abgestimmte Zusammenarbeit.</p>
+  <div class="cards">
+    <div class="card"><h3>Einsatzteam</h3><p>Gemeinsame Durchführung von Roleplay-Einsätzen.</p></div>
+    <div class="card"><h3>Ausbildung</h3><p>Unterstützung und Vorbereitung neuer Mitglieder.</p></div>
+    <div class="card"><h3>Leitung</h3><p>Organisation und Koordination der Community.</p></div>
+  </div>
+</section>
+
+<section id="ranks">
+  <div class="tag">HIERARCHIE</div>
+  <h2 class="section-title">Dienstgrade</h2>
+  <p class="section-sub">Die Rangstruktur unserer Community:</p>
+  <ol class="rank-list">
+    <li>Supreme Kommandant</li>
+    <li>Oberkommandant</li>
+    <li>Kommandant</li>
+    <li>Direktor</li>
+    <li>Stellvertretender Direktor</li>
+    <li>Oberbefehlshaber</li>
+    <li>Generaloberst</li>
+    <li>General</li>
+    <li>Oberster Offizier</li>
+    <li>Offizier</li>
+    <li>Einsatzleiter</li>
+    <li>Hauptmann</li>
+    <li>Oberfeldwebel</li>
+    <li>Feldwebel</li>
+    <li>Oberleutnant</li>
+    <li>Leutnant</li>
+    <li>Unterleutnant</li>
+    <li>Unteroffizier</li>
+    <li>Hauptgefreiter</li>
+    <li>Obergefreiter</li>
+    <li>Gefreiter</li>
+    <li>Rekrut</li>
+  </ol>
+</section>
+
+<section class="dark-section" id="apply">
+  <div class="tag">WERDE TEIL DES TEAMS</div>
+  <h2 class="section-title">Bewerbung</h2>
+  <p class="section-sub">Du möchtest Teil von GSG9 Lunar RP werden? Dann informiere dich über unsere Voraussetzungen und melde dich bei uns.</p>
+  <div class="notice">Die vollständigen Voraussetzungen stehen im d-Funk.</div>
+  <div class="buttons">
+    <a class="btn" href="https://discord.gg/JUMycvnJmd">Zum Discord und bewerben</a>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="tag">GEMEINSAME GRUNDLAGEN</div>
+  <h2 class="section-title">Regeln</h2>
+  <div class="cards">
+    <div class="card"><h3>Respektvoll bleiben</h3><p>Behandle andere Mitglieder fair und respektvoll.</p></div>
+    <div class="card"><h3>Roleplay ernst nehmen</h3><p>Achte auf angemessenes und nachvollziehbares Roleplay.</p></div>
+    <div class="card"><h3>Anweisungen beachten</h3><p>Halte dich an die geltenden Community-Regeln und Absprachen.</p></div>
+  </div>
+</section>
+
+<section class="dark-section" id="team">
+  <div class="tag">INTERNER BEREICH</div>
+  <h2 class="section-title">Team-Bereich</h2>
+  <p class="section-sub">Der interne Team-Bereich wird separat eingerichtet. Hier werden später Teamübersicht, Ankündigungen, Termine und Abmeldungen erreichbar sein.</p>
+  <div class="notice">Der Team-Login ist noch nicht eingerichtet. Dieser Bereich ist derzeit nicht geschützt.</div>
+</section>
+</main>
+
+<footer>
+  <div>© 2026 GSG9 Lunar RP</div>
+  <div><a href="https://discord.gg/JUMycvnJmd">Discord</a> · Impressum folgt</div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('nav').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('nav').classList.remove('open');
+}
+</script>
+</body>
+</html>
+
